@@ -1,0 +1,106 @@
+<mvc:View controllerName="ashu.ashu.controller.LiveData"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page id="liveDataPage" title="Machine Live Data" showHeader="false" class="dashboardPage">
+        <content>
+            <HBox fitContainer="true" class="dashboardLayout">
+                <!-- Side navigation (same as dashboard) -->
+                <VBox class="dashSideNav">
+                    <HBox class="dashLogoRow" justifyContent="Start" alignItems="Center">
+                        <Image src="" width="36px" />
+                        <Text text="ITSYBIZZ" class="dashLogoText" />
+                    </HBox>
+                    <List mode="None" class="dashSideList" itemPress=".onSideItemPress">
+                        <StandardListItem title="Monitoring-Dashboard" icon="sap-icon://home" type="Active" />
+                        <StandardListItem title="Live Data" icon="sap-icon://activity-individual" type="Active" selected="true" />
+                        <StandardListItem title="Supervisor" icon="sap-icon://group-2" type="Active" />
+                        <StandardListItem title="Employees" icon="sap-icon://employee" type="Active" />
+                        <StandardListItem title="Machine History" icon="sap-icon://history" type="Active" />
+                        <StandardListItem title="Resources" icon="sap-icon://database" type="Active" />
+                        <StandardListItem title="Machine Info" icon="sap-icon://settings" type="Active" />
+                        <StandardListItem title="Stoppage Info" icon="sap-icon://alert" type="Active" />
+                        <StandardListItem title="Requests" icon="sap-icon://inbox" type="Active" />
+                        <StandardListItem title="Kontrolix-AI" icon="sap-icon://physical-activity" type="Active" />
+                        <StandardListItem title="My Profile" icon="sap-icon://customer" type="Active" />
+                    </List>
+                    <Button text="Log Out" type="Transparent" class="dashLogout" press=".onLogout" />
+                </VBox>
+
+                <!-- Main area -->
+                <VBox class="dashMainArea">
+                    <!-- Header (same style as dashboard but title for Live Data) -->
+                    <HBox justifyContent="SpaceBetween" alignItems="Center" class="dashTopBar">
+                        <VBox>
+                            <Text text="Machine Live Data" class="dashGreeting" />
+                            <Text text="Monitor real-time machine performance and status" class="liveHeader" />
+                            <Text text="{= 'Last updated: ' + ${live>/lastUpdated} }" class="liveLastUpdated" />
+                        </VBox>
+                        <ObjectStatus text="{live>/connectionStatusText}" state="{live>/connectionStatusState}" />
+                    </HBox>
+
+                    <!-- Filters -->
+                    <HBox class="dashFilterRow" alignItems="Center" justifyContent="SpaceBetween">
+                        <HBox class="dashFilterGroup">
+                            <Select width="10rem">
+                                <items>
+                                    <core:Item key="allBrands" text="All Brands" />
+                                </items>
+                            </Select>
+                            <Select width="10rem">
+                                <items>
+                                    <core:Item key="prodAll" text="All" />
+                                </items>
+                            </Select>
+                            <Select width="10rem">
+                                <items>
+                                    <core:Item key="runAll" text="All Status" />
+                                </items>
+                            </Select>
+                            <Select width="10rem">
+                                <items>
+                                    <core:Item key="allTime" text="All Time" />
+                                </items>
+                            </Select>
+                        </HBox>
+                    </HBox>
+
+                    <HBox class="liveTokenRow" alignItems="Center" justifyContent="SpaceBetween">
+                        <Input class="liveTokenInput" placeholder="Paste Bearer token here" value="{live>/tokenInput}" />
+                        <HBox class="liveTokenActions">
+                            <Button text="Save Token" type="Default" press=".onSaveToken" />
+                            <Button text="Refresh" type="Emphasized" press=".onRefreshLiveData" class="sapUiTinyMarginBegin" />
+                            <Button text="Clear" type="Transparent" press=".onClearToken" class="sapUiTinyMarginBegin" />
+                        </HBox>
+                    </HBox>
+
+                    <!-- Section title -->
+                    <Text text="Machine Data (Latest per Machine)" class="liveSectionTitle" />
+
+                    <!-- Cards row (API driven) -->
+                    <HBox class="liveCardsRow" items="{live>/machines}">
+                        <items>
+                            <VBox class="liveCard">
+                                <HBox justifyContent="SpaceBetween" alignItems="Center">
+                                    <VBox>
+                                        <Text text="{live>deviceId}" class="liveCardMachine" />
+                                        <Text text="{live>subLine}" class="liveCardSub" />
+                                    </VBox>
+                                    <ObjectStatus text="{live>status}" state="{live>statusState}" />
+                                </HBox>
+                                <VBox class="liveCardBody">
+                                    <Text text="{live>model}" />
+                                    <Text text="{live>partNo}" />
+                                    <Text text="{live>material}" />
+                                    <ObjectStatus text="{live>alarm}" state="{live>alarmState}" />
+                                    <Text text="{live>timestamp}" class="liveCardSub" />
+                                </VBox>
+                            </VBox>
+                        </items>
+                    </HBox>
+                </VBox>
+            </HBox>
+        </content>
+    </Page>
+</mvc:View>
+

@@ -1,0 +1,141 @@
+<mvc:View controllerName="ashu.ashu.controller.Supervisor"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page id="supervisorPage" title="Supervisors" showHeader="false" class="dashboardPage">
+        <content>
+            <HBox fitContainer="true" class="dashboardLayout">
+                <!-- Side navigation -->
+                <VBox class="dashSideNav">
+                    <HBox class="dashLogoRow" justifyContent="Start" alignItems="Center">
+                        <Image src="" width="36px" />
+                        <Text text="ITSYBIZZ" class="dashLogoText" />
+                    </HBox>
+                    <List mode="None" class="dashSideList" itemPress=".onSideItemPress">
+                        <StandardListItem title="Monitoring-Dashboard" icon="sap-icon://home" type="Active" />
+                        <StandardListItem title="Live Data" icon="sap-icon://activity-individual" type="Active" />
+                        <StandardListItem title="Supervisor" icon="sap-icon://group-2" type="Active" selected="true" />
+                        <StandardListItem title="Employees" icon="sap-icon://employee" type="Active" />
+                        <StandardListItem title="Machine History" icon="sap-icon://history" type="Active" />
+                        <StandardListItem title="Resources" icon="sap-icon://database" type="Active" />
+                        <StandardListItem title="Machine Info" icon="sap-icon://settings" type="Active" />
+                        <StandardListItem title="Stoppage Info" icon="sap-icon://alert" type="Active" />
+                        <StandardListItem title="Requests" icon="sap-icon://inbox" type="Active" />
+                        <StandardListItem title="Kontrolix-AI" icon="sap-icon://physical-activity" type="Active" />
+                        <StandardListItem title="My Profile" icon="sap-icon://customer" type="Active" />
+                    </List>
+                    <Button text="Log Out" type="Transparent" class="dashLogout" press=".onLogout" />
+                </VBox>
+
+                <!-- Main area -->
+                <VBox class="dashMainArea">
+                    <!-- Top bar -->
+                    <HBox class="supTopBar" justifyContent="SpaceBetween" alignItems="Center">
+                        <HBox alignItems="Center">
+                            <Avatar displayShape="Circle" class="supIcon" />
+                            <VBox>
+                                <Title text="Supervisors" level="H3" />
+                                <Text text="{sup>/connectionStatusText}" />
+                            </VBox>
+                        </HBox>
+                        <HBox alignItems="Center" class="supControls">
+                            <Button text="+ Add New Supervisor" type="Emphasized" press=".onOpenAddSupervisor" />
+                            <Button text="Refresh" type="Default" press=".onRefreshSupervisors" />
+                        </HBox>
+                    </HBox>
+
+                    <!-- Search box -->
+                    <VBox class="supSearchBox">
+                        <Label text="Search Supervisors" />
+                        <SearchField placeholder="Search by name, email, phone..." width="100%" />
+                    </VBox>
+
+                    <!-- Directory title -->
+                    <HBox justifyContent="SpaceBetween" alignItems="Center" class="supDirHeader">
+                        <VBox>
+                            <Text text="Supervisor Directory" class="supDirTitle" />
+                            <Text text="{= 'Showing ' + ${sup>/rowCount} + ' supervisors'}" />
+                        </VBox>
+                        <Text text="{= 'Last Updated: ' + ${sup>/lastUpdated}}" />
+                    </HBox>
+
+                    <!-- Dynamic Table -->
+                    <Table items="{sup>/rows}" class="supTable">
+                        <columns>
+                            <Column><Text text="SUPERVISOR ID" /></Column>
+                            <Column><Text text="FIRST NAME" /></Column>
+                            <Column><Text text="LAST NAME" /></Column>
+                            <Column><Text text="EMAIL" /></Column>
+                            <Column><Text text="PHONE" /></Column>
+                            <Column><Text text="ASSIGNED EMPLOYEES" /></Column>
+                            <Column><Text text="ACTIONS" /></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{sup>SupervisorId}" />
+                                    <Text text="{sup>FirstName}" />
+                                    <Text text="{sup>LastName}" />
+                                    <Text text="{sup>Email}" />
+                                    <Text text="{sup>Phone}" />
+                                    <Text text="{sup>AssignedEmployees}" />
+                                    <HBox>
+                                        <Button icon="sap-icon://show" type="Transparent" />
+                                        <Button icon="sap-icon://edit" type="Transparent" />
+                                        <Button icon="sap-icon://delete" type="Transparent" />
+                                    </HBox>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </VBox>
+            </HBox>
+
+            <!-- Add Supervisor Drawer -->
+            <VBox id="addSupervisorOverlay" class="supModalOverlay" visible="false">
+                <VBox class="supDrawer">
+                    <HBox justifyContent="SpaceBetween" alignItems="Center" class="supDrawerHeader">
+                        <Title text="Add New Supervisor" level="H4" />
+                        <Button icon="sap-icon://decline" type="Transparent" press=".onCloseAddSupervisor" class="supDrawerClose" />
+                    </HBox>
+
+                    <VBox class="supDrawerBody">
+                        <Label text="Supervisor ID" class="supFieldLabel" />
+                        <Input value="{sup>/form/SupervisorId}" placeholder="e.g. RAV0001 (optional)" width="100%" />
+
+                        <Label text="First Name *" class="supFieldLabel" />
+                        <Input value="{sup>/form/FirstName}" placeholder="Enter first name" width="100%" />
+
+                        <Label text="Last Name" class="supFieldLabel" />
+                        <Input value="{sup>/form/LastName}" placeholder="Enter last name" width="100%" />
+
+                        <Label text="Email *" class="supFieldLabel" />
+                        <Input value="{sup>/form/Email}" type="Email" placeholder="Enter email" width="100%" />
+
+                        <Label text="Phone Number *" class="supFieldLabel" />
+                        <Input value="{sup>/form/Phone}" placeholder="Enter phone number" width="100%" />
+
+                        <Label text="Password *" class="supFieldLabel" />
+                        <Input value="{sup>/form/Password}" type="Password" placeholder="Enter password" width="100%" />
+
+                        <Label text="Company Name" class="supFieldLabel" />
+                        <Input value="{sup>/form/CpnyName}" placeholder="Enter company name" width="100%" />
+
+                        <Label text="Assigned Employees (JSON)" class="supFieldLabel" />
+                        <TextArea value="{sup>/form/AssignedEmployees}" rows="3"
+                            placeholder='[{"employeeId":"AMI0001","firstName":"Amit"}]'
+                            width="100%" />
+
+                        <Label text="Assigned Resources (JSON)" class="supFieldLabel" />
+                        <TextArea value="{sup>/form/AssignedResources}" rows="3"
+                            placeholder='[{"resourceId":"RES001","name":"XYZ Manufacturing"}]'
+                            width="100%" />
+                    </VBox>
+
+                    <Button text="Create Supervisor" type="Emphasized" width="100%"
+                        class="supCreateBtn" press=".onCreateSupervisor" />
+                </VBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

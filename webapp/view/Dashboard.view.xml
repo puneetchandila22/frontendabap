@@ -1,0 +1,209 @@
+<mvc:View controllerName="ashu.ashu.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:tnt="sap.tnt">
+    <Page id="dashboardPage" title="Machine Monitoring Dashboard" showHeader="false" class="dashboardPage">
+        <content>
+            <HBox fitContainer="true" class="dashboardLayout">
+                <!-- Side navigation -->
+                <VBox class="dashSideNav">
+                    <HBox class="dashLogoRow" justifyContent="Start" alignItems="Center">
+                        <Image src="" width="36px" />
+                        <Text text="ITSYBIZZ" class="dashLogoText" />
+                    </HBox>
+                    <List mode="None" class="dashSideList" itemPress=".onSideItemPress">
+                        <StandardListItem title="Monitoring-Dashboard" icon="sap-icon://home" type="Active" selected="true" />
+                        <StandardListItem title="Live Data" icon="sap-icon://activity-individual" type="Active" />
+                        <StandardListItem title="Supervisor" icon="sap-icon://group-2" type="Active" />
+                        <StandardListItem title="Employees" icon="sap-icon://employee" type="Active" />
+                        <StandardListItem title="Machine History" icon="sap-icon://history" type="Active" />
+                        <StandardListItem title="Resources" icon="sap-icon://database" type="Active" />
+                        <StandardListItem title="Machine Info" icon="sap-icon://settings" type="Active" />
+                        <StandardListItem title="Stoppage Info" icon="sap-icon://alert" type="Active" />
+                        <StandardListItem title="Requests" icon="sap-icon://inbox" type="Active" />
+                        <StandardListItem title="Kontrolix-AI" icon="sap-icon://physical-activity" type="Active" />
+                        <StandardListItem title="My Profile" icon="sap-icon://customer" type="Active" />
+                    </List>
+                    <Button text="Log Out" type="Transparent" class="dashLogout" press=".onLogout" />
+                </VBox>
+
+                <!-- Main area -->
+                <VBox class="dashMainArea">
+                    <!-- Header -->
+                    <HBox justifyContent="SpaceBetween" alignItems="Center" class="dashTopBar">
+                        <VBox>
+                            <Text text="Good Afternoon, Deepak Sharma" class="dashGreeting" />
+                            <Text text="'Friday, March 13, 2026'" class="dashDate" />
+                        </VBox>
+                        <HBox alignItems="Center" class="dashUserInfo">
+                            <Text text="DS" />
+                        </HBox>
+                    </HBox>
+
+                    <!-- Title row -->
+                    <HBox justifyContent="SpaceBetween" alignItems="Center" class="dashTitleRow">
+                        <VBox>
+                            <Title text="Machine Monitoring Dashboard" level="H3" />
+                            <Text text="Monitor real-time machine performance and status" />
+                        </VBox>
+                        <Text text="OFFLINE" class="dashStatusOffline" />
+                    </HBox>
+
+                    <!-- Filters -->
+                    <HBox class="dashFilterRow" alignItems="Center" justifyContent="SpaceBetween">
+                        <HBox class="dashFilterGroup">
+                            <Select width="10rem">
+                                <items>
+                                    <core:Item key="allBrands" text="All Brands" />
+                                </items>
+                            </Select>
+                            <Select width="10rem">
+                                <items>
+                                    <core:Item key="prodAll" text="All Status" />
+                                </items>
+                            </Select>
+                            <Select width="10rem">
+                                <items>
+                                    <core:Item key="runAll" text="All Status" />
+                                </items>
+                            </Select>
+                            <Select width="10rem">
+                                <items>
+                                    <core:Item key="allTime" text="All Time" />
+                                </items>
+                            </Select>
+                        </HBox>
+                        <Button text="Reset" type="Emphasized" />
+                    </HBox>
+
+                    <!-- Machine Time Summary -->
+                    <HBox class="dashSectionCard" justifyContent="SpaceBetween" alignItems="Center">
+                        <VBox class="mtsDonutWrapper">
+                            <Text text="Machine Time Summary" class="dashSectionTitle" />
+                            <VBox class="mtsDonut">
+                                <Text text="TOTAL TIME" class="mtsDonutLabel" />
+                                <Text text="41m" class="mtsDonutValue" />
+                            </VBox>
+                            <HBox class="mtsLegend">
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://lateness" color="Positive" />
+                                    <Text text="Run Time" />
+                                </HBox>
+                                <HBox alignItems="Center">
+                                    <core:Icon src="sap-icon://error" color="Negative" />
+                                    <Text text="Stop Time" />
+                                </HBox>
+                            </HBox>
+                        </VBox>
+                        <VBox class="mtsSideCards">
+                            <VBox class="mtsSideCard mtsRun">
+                                <Text text="RUN TIME" class="dashCardTitle" />
+                                <Text text="41m" class="dashCardValue" />
+                                <Text text="0%" class="dashCardSub" />
+                            </VBox>
+                            <VBox class="mtsSideCard mtsStop">
+                                <Text text="STOP TIME" class="dashCardTitle" />
+                                <Text text="0m" class="dashCardValue" />
+                                <Text text="0%" class="dashCardSub" />
+                            </VBox>
+                            <Button text="View All" type="Emphasized" class="mtsViewAll" />
+                        </VBox>
+                    </HBox>
+
+                    <!-- Downtime Analysis Overview -->
+                    <VBox class="dashSectionCard">
+                        <Text text="Downtime Analysis Overview" class="dashSectionTitle" />
+                        <HBox class="daoRow">
+                            <VBox class="daoChartCard">
+                                <Text text="Downtime Distribution by Case" class="daoTitle" />
+                                <ObjectStatus text="LIVE" state="Success" />
+                                <VBox class="daoDonutPlaceholder">
+                                    <Text text="Scheduled Service" />
+                                </VBox>
+                            </VBox>
+                            <VBox class="daoChartCard">
+                                <Text text="Downtime by Machine / Station" class="daoTitle" />
+                                <ObjectStatus text="LIVE" state="Success" />
+                                <VBox class="daoEmpty">
+                                    <Text text="No Data" />
+                                </VBox>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Machine Performance & RPM -->
+                    <HBox class="dashSectionCard">
+                        <VBox class="mpChartCard">
+                            <Text text="Machine Performance" class="dashSectionTitle" />
+                            <VBox class="mpChartPlaceholder">
+                                <Text text="Production vs Temperature (static demo)" />
+                            </VBox>
+                        </VBox>
+                        <VBox class="mpChartCard">
+                            <Text text="RPM &amp; Pressure" class="dashSectionTitle" />
+                            <VBox class="mpChartPlaceholder">
+                                <Text text="Pressure vs RPM (static demo)" />
+                            </VBox>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Latest Stoppage Info -->
+                    <VBox class="dashSectionCard">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Text text="Latest Stoppage Info" class="dashSectionTitle" />
+                            <Button text="View All" type="Emphasized" />
+                        </HBox>
+                        <Table class="mhTable">
+                            <columns>
+                                <Column><Text text="COMPANY" /></Column>
+                                <Column><Text text="DEVICE ID" /></Column>
+                                <Column><Text text="STOP TIME" /></Column>
+                                <Column><Text text="START TIME" /></Column>
+                                <Column><Text text="DURATION" /></Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Text text="No recent stoppages found" />
+                                        <Text text="" />
+                                        <Text text="" />
+                                        <Text text="" />
+                                        <Text text="" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </VBox>
+
+                    <!-- Machine History Status Changes -->
+                    <VBox class="dashSectionCard">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                            <Text text="Machine History (Status Changes)" class="dashSectionTitle" />
+                            <Button text="View All" type="Emphasized" />
+                        </HBox>
+                        <Table class="mhTable">
+                            <columns>
+                                <Column><Text text="TIMESTAMP" /></Column>
+                                <Column><Text text="MACHINE" /></Column>
+                                <Column><Text text="PREVIOUS" /></Column>
+                                <Column><Text text="CURRENT" /></Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Text text="10 Mar, 09:16 pm" />
+                                        <Text text="MACHINE-001" />
+                                        <ObjectStatus text="UNKNOWN" state="None" />
+                                        <ObjectStatus text="RUNNING" state="Success" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </VBox>
+                </VBox>
+            </HBox>
+        </content>
+    </Page>
+</mvc:View>
+

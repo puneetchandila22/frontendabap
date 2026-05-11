@@ -1,0 +1,149 @@
+<mvc:View controllerName="ashu.ashu.controller.Employees"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page id="employeesPage" title="Employees" showHeader="false" class="dashboardPage">
+        <content>
+            <HBox fitContainer="true" class="dashboardLayout">
+                <!-- Side navigation -->
+                <VBox class="dashSideNav">
+                    <HBox class="dashLogoRow" justifyContent="Start" alignItems="Center">
+                        <Image src="" width="36px" />
+                        <Text text="ITSYBIZZ" class="dashLogoText" />
+                    </HBox>
+                    <List mode="None" class="dashSideList" itemPress=".onSideItemPress">
+                        <StandardListItem title="Monitoring-Dashboard" icon="sap-icon://home" type="Active" />
+                        <StandardListItem title="Live Data" icon="sap-icon://activity-individual" type="Active" />
+                        <StandardListItem title="Supervisor" icon="sap-icon://group-2" type="Active" />
+                        <StandardListItem title="Employees" icon="sap-icon://employee" type="Active" selected="true" />
+                        <StandardListItem title="Machine History" icon="sap-icon://history" type="Active" />
+                        <StandardListItem title="Resources" icon="sap-icon://database" type="Active" />
+                        <StandardListItem title="Machine Info" icon="sap-icon://settings" type="Active" />
+                        <StandardListItem title="Stoppage Info" icon="sap-icon://alert" type="Active" />
+                        <StandardListItem title="Requests" icon="sap-icon://inbox" type="Active" />
+                        <StandardListItem title="Kontrolix-AI" icon="sap-icon://physical-activity" type="Active" />
+                        <StandardListItem title="My Profile" icon="sap-icon://customer" type="Active" />
+                    </List>
+                    <Button text="Log Out" type="Transparent" class="dashLogout" press=".onLogout" />
+                </VBox>
+
+                <!-- Main area -->
+                <VBox class="dashMainArea">
+                    <!-- Top bar -->
+                    <HBox class="supTopBar" justifyContent="SpaceBetween" alignItems="Center">
+                        <HBox alignItems="Center">
+                            <Avatar displayShape="Circle" class="supIcon" />
+                            <VBox>
+                                <Title text="Employees" level="H3" />
+                                <Text text="Manage employee information and roles" />
+                            </VBox>
+                        </HBox>
+                        <HBox alignItems="Center" class="supControls">
+                            <Button text="+ Add New Employee" type="Emphasized" press=".onOpenAddEmployee" />
+                            <Button text="Refresh" type="Default" press=".onRefreshEmployees" />
+                        </HBox>
+                    </HBox>
+
+                    <!-- Search box -->
+                    <VBox class="supSearchBox">
+                        <Label text="Search Employees" />
+                        <SearchField placeholder="Search by name, email, phone, role..." width="100%" />
+                    </VBox>
+
+                    <!-- Directory title -->
+                    <HBox justifyContent="SpaceBetween" alignItems="Center" class="supDirHeader">
+                        <VBox>
+                            <Text text="Employee Directory" class="supDirTitle" />
+                            <ObjectStatus
+                                text="{= 'Showing ' + ${emp>/rowCount} + ' employees | ' + ${emp>/connectionStatusText} + ' | Last: ' + ${emp>/lastUpdated} }"
+                                state="{emp>/connectionStatusState}" />
+                        </VBox>
+                        <HBox alignItems="Center">
+                            <Text text="Show:" />
+                            <Select width="4rem">
+                                <items>
+                                    <core:Item key="10" text="10" />
+                                </items>
+                            </Select>
+                        </HBox>
+                    </HBox>
+
+                    <!-- Table -->
+                    <Table class="supTable" items="{emp>/rows}">
+                        <columns>
+                            <Column><Text text="EMPLOYEE ID" /></Column>
+                            <Column><Text text="FIRST NAME" /></Column>
+                            <Column><Text text="LAST NAME" /></Column>
+                            <Column><Text text="EMAIL" /></Column>
+                            <Column><Text text="PHONE" /></Column>
+                            <Column><Text text="ROLE" /></Column>
+                            <Column><Text text="ACTIVE" /></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{emp>UserId}" />
+                                    <Text text="{emp>FirstName}" />
+                                    <Text text="{emp>LastName}" />
+                                    <Text text="{emp>Email}" />
+                                    <Text text="{emp>Phone}" />
+                                    <ObjectStatus
+                                        text="{= ${emp>IsSuper} === 1 ? 'Super Admin' : (${emp>IsSupervisor} === 1 ? 'Supervisor' : 'Employee') }"
+                                        state="{= ${emp>IsSuper} === 1 ? 'Success' : (${emp>IsSupervisor} === 1 ? 'Warning' : 'None') }" />
+                                    <ObjectStatus
+                                        text="{= ${emp>IsActive} === 1 ? 'Active' : 'Inactive' }"
+                                        state="{= ${emp>IsActive} === 1 ? 'Success' : 'Error' }" />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </VBox>
+            </HBox>
+
+            <VBox id="addEmployeeOverlay" class="supModalOverlay" visible="false">
+                <VBox class="supDrawer">
+                    <HBox justifyContent="SpaceBetween" alignItems="Center" class="supDrawerHeader">
+                        <Title text="Add New Employee" level="H4" />
+                        <Button icon="sap-icon://decline" type="Transparent" press=".onCloseAddEmployee" class="supDrawerClose" />
+                    </HBox>
+
+                    <VBox class="supDrawerBody">
+                        <Label text="user Id *" class="supFieldLabel" />
+                        <Input placeholder="Enter userId" value="{emp>/form/UserId}" />
+
+                        <Label text="First Name *" class="supFieldLabel" />
+                        <Input placeholder="Enter first name" value="{emp>/form/FirstName}" />
+
+                        <Label text="Last Name" class="supFieldLabel" />
+                        <Input placeholder="Enter last name" value="{emp>/form/LastName}" />
+
+                        <Label text="Email *" class="supFieldLabel" />
+                        <Input type="Email" value="{emp>/form/Email}" />
+
+                        <Label text="Phone Number *" class="supFieldLabel" />
+                        <Input placeholder="Enter phone number" value="{emp>/form/Phone}" />
+
+                        <Label text="Password *" class="supFieldLabel" />
+                        <Input type="Password" value="{emp>/form/Password}" />
+                        <Text text="Password must be at least 8 characters with uppercase, lowercase, number, and special character" class="supHelpText" />
+
+                        <Label text="Confirm Password *" class="supFieldLabel" />
+                        <Input type="Password" placeholder="Confirm password" value="{emp>/form/ConfirmPassword}" />
+
+                        <!-- <Label text="Role" class="supFieldLabel" />
+                        <Select selectedKey="{emp>/form/Role}">
+                            <items>
+                                <core:Item key="employee" text="Employee" />
+                                <core:Item key="supervisor" text="Supervisor" />
+                                <core:Item key="super" text="Super Admin" />
+                            </items>
+                        </Select> -->
+                    </VBox>
+
+                    <Button text="Create Employee" type="Emphasized" width="100%" class="supCreateBtn" press=".onCreateEmployee" />
+                </VBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
+

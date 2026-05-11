@@ -1,0 +1,92 @@
+<mvc:View controllerName="ashu.ashu.controller.MyProfile"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page id="myProfilePage" title="My Profile" showHeader="false" class="dashboardPage">
+        <content>
+            <HBox fitContainer="true" class="dashboardLayout">
+                <!-- Side navigation -->
+                <VBox class="dashSideNav">
+                    <HBox class="dashLogoRow" justifyContent="Start" alignItems="Center">
+                        <Image src="" width="36px" />
+                        <Text text="ITSYBIZZ" class="dashLogoText" />
+                    </HBox>
+                    <List mode="None" class="dashSideList" itemPress=".onSideItemPress">
+                        <StandardListItem title="Monitoring-Dashboard" icon="sap-icon://home" type="Active" />
+                        <StandardListItem title="Live Data" icon="sap-icon://activity-individual" type="Active" />
+                        <StandardListItem title="Supervisor" icon="sap-icon://group-2" type="Active" />
+                        <StandardListItem title="Employees" icon="sap-icon://employee" type="Active" />
+                        <StandardListItem title="Machine History" icon="sap-icon://history" type="Active" />
+                        <StandardListItem title="Resources" icon="sap-icon://database" type="Active" />
+                        <StandardListItem title="Machine Info" icon="sap-icon://settings" type="Active" />
+                        <StandardListItem title="Stoppage Info" icon="sap-icon://alert" type="Active" />
+                        <StandardListItem title="Requests" icon="sap-icon://inbox" type="Active" />
+                        <StandardListItem title="Kontrolix-AI" icon="sap-icon://physical-activity" type="Active" />
+                        <StandardListItem title="My Profile" icon="sap-icon://customer" type="Active" selected="true" />
+                    </List>
+                    <Button text="Log Out" type="Transparent" class="dashLogout" press=".onLogout" />
+                </VBox>
+
+                <!-- Main area -->
+                <VBox class="profileMainArea">
+                    <!-- Profile top banner -->
+                    <HBox class="profileHeader" justifyContent="SpaceBetween" alignItems="Center">
+                        <HBox alignItems="Center">
+                            <Avatar initials="DS" class="profileAvatar" />
+                            <VBox>
+                                <Title text="Deepak Sharma" level="H3" class="profileName" />
+                                <Text text="itsybizz@gmail.com" class="profileEmail" />
+                                <ObjectStatus text="VERIFIED" state="Success" />
+                            </VBox>
+                        </HBox>
+                        <Text text="Last updated: 14:18:28" class="profileUpdated" />
+                    </HBox>
+
+                    <HBox class="profileContentRow">
+                        <!-- Left summary -->
+                        <VBox class="profileSummaryCard">
+                            <Text text="Profile Summary" class="dashSectionTitle" />
+                            <Text text="Name" class="profileLabel" />
+                            <Text text="Deepak Sharma" class="profileValue" />
+                            <Text text="Email" class="profileLabel" />
+                            <Text text="itsybizz@gmail.com" class="profileValue" />
+                            <Text text="Phone" class="profileLabel" />
+                            <Text text="9810117122" class="profileValue" />
+                            <Text text="Company" class="profileLabel" />
+                            <Text text="-" class="profileValue" />
+                            <Text text="GSTIN" class="profileLabel" />
+                            <Text text="-" class="profileValue" />
+                            <Button text="Add Bank Details" type="Emphasized" />
+                        </VBox>
+
+                        <!-- Right edit form -->
+                        <VBox class="profileEditCard">
+                            <Text text="Edit Profile" class="dashSectionTitle" />
+
+                            <Label text="First Name" />
+                            <Input value="Deepak" />
+                            <Label text="Last Name" />
+                            <Input value="Sharma" />
+                            <Label text="Email" />
+                            <Input value="itsybizz@gmail.com" />
+                            <Label text="Phone Number" />
+                            <Input value="9810117122" />
+                            <Label text="Company Name" />
+                            <Input placeholder="Enter company name" />
+                            <Label text="Company Address" />
+                            <Input placeholder="Enter company address" />
+                            <Label text="GSTIN" />
+                            <Input placeholder="Enter GSTIN" />
+
+                            <HBox class="profileActionRow" justifyContent="SpaceBetween">
+                                <Button text="Update Profile" type="Emphasized" width="48%" />
+                                <Button text="Reset Changes" width="48%" />
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </HBox>
+        </content>
+    </Page>
+</mvc:View>
+
